@@ -7,6 +7,8 @@ A single Go CLI (with a Charm v2 TUI) that owns the bare-metal-to-cluster flow f
 ## Quickstart (once v0.1 ships)
 
 ```bash
+go install github.com/yurifrl/nostos@latest
+
 # in a new directory
 nostos init
 nostos node add cp1

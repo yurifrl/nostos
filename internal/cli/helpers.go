@@ -123,7 +123,17 @@ func runEFuncSimple(fn func(cmd *cobra.Command, args []string) error) func(cmd *
 	}
 }
 
-// HandleExit is the top-level error router invoked from main.
+// Version is the tool version. Hardcoded in v0.1.
+const Version = "0.3.0"
+
+// Main is the whole CLI entrypoint. Both main packages call it: the module
+// root (so `go install github.com/yurifrl/nostos@latest` works) and
+// cmd/nostos (the `go run ./cmd/nostos` contract).
+func Main() {
+	HandleExit(NewRoot(Version).Execute())
+}
+
+// HandleExit is the top-level error router invoked from Main.
 // Routes typed errors to JSON-on-stdout + hint-on-stderr; legacy errors fall
 // back to a stderr "Error: ..." message; exits with the matching code.
 func HandleExit(err error) {
